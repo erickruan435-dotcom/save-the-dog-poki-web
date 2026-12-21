@@ -39,26 +39,7 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#17324a;ove
     if (["ArrowUp","ArrowDown"," "].includes(e.key)) e.preventDefault();
   }, {passive:false});
   window.addEventListener("wheel", e => e.preventDefault(), {passive:false});
-  function initSdk() {
-    return new Promise(resolve => {
-      let done = false;
-      const finish = () => { if (!done) { done = true; resolve(); } };
-      const script = document.createElement("script");
-      script.src = "https://game-cdn.poki.com/scripts/v2/poki-sdk.js";
-      script.onload = () => {
-        if (done || !window.PokiSDK) { finish(); return; }
-        try {
-          Promise.resolve(window.PokiSDK.init()).then(() => {
-            if (!done) sdk = window.PokiSDK;
-            finish();
-          }, finish);
-        } catch (_) { finish(); }
-      };
-      script.onerror = finish;
-      document.head.appendChild(script);
-      setTimeout(finish, 6000);
-    });
-  }
+  function initSdk() { return Promise.resolve(); }
   async function ensureAssets() {
     if (!("serviceWorker" in navigator)) throw new Error("Service worker indisponível");
     const reg = await navigator.serviceWorker.register("./sw.js");
